@@ -1,0 +1,26 @@
+# png-rs
+
+`png-rs` is the Rust native core for the PNG chunk model — the Rust
+backing of the png_conform gem in the eikogram program. It parses the
+PNG signature and every chunk into typed views, keeps the raw bytes so a
+parsed stream round-trips byte-for-byte, and rejects malformed structure
+with typed errors.
+
+## What this crate does today
+
+- Validates the eight-octet PNG signature.
+- Reads every chunk (`length`, `type`, `data`, `crc`), verifying the
+  stored CRC-32 against the computed one and flagging mismatches without
+  refusing the stream.
+- Decodes the `IHDR` (width, height, bit depth, colour type, compression,
+  filter, interlace), concatenates `IDAT` payloads, and decodes `PLTE`
+  entries as RGB triples.
+- Round-trips parsed streams byte-identically.
+
+## What this crate does not do yet
+
+- Inflating and validating the `IDAT` zlib stream.
+- The ancillary chunk views beyond `PLTE` (gAMA, cHRM, sRGB, iCCP, tEXt,
+  zTXt, iTXt, tIME, bKGD, sBIT, pHYs, hIST, sPLT, eXIf).
+- APNG animation chunks (acTL, fcTL, fdAT).
+
