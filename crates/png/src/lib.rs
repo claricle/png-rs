@@ -138,11 +138,7 @@ impl Document {
     pub fn palette(&self) -> Option<Vec<[u8; 3]>> {
         let chunk = self.chunks.iter().find(|c| &c.kind == b"PLTE")?;
         Some(
-            chunk
-                .data
-                .chunks_exact(3)
-                .map(|rgb| [rgb[0], rgb[1], rgb[2]])
-                .collect(),
+            chunk.data.as_chunks::<3>().0.to_vec(),
         )
     }
 
